@@ -12,7 +12,7 @@ python -m pip install -r requirements.txt
 
 ## Input files
 
-Supply your own data. Use nonnegative integer IDs and a common recipe ID space across all files.
+This repository provides the core implementations of 3H-TH-RH and HyKBC-Rec. The experimental dataset is not included in this release. The required input formats are listed below. Use nonnegative integer IDs and a common recipe ID space across all files.
 
 | Path | Required format |
 | --- | --- |
@@ -24,7 +24,7 @@ When `train.txt` is absent, the loader reads `train.pickle`, `valid.pickle` and 
 
 ## Train and evaluate
 
-Use a separate output directory for each run. Add `--max-epochs 1` to each command for a quick setup check.
+Use a new output path for each run. For KGE on Windows, the output directory must not already exist. Add `--max-epochs 1` to each command for a quick setup check.
 
 ```bash
 python kge/train.py --data-dir data/kg --model 3H-TH-RH --rank 32 \
