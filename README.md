@@ -4,7 +4,7 @@
 
 ## Setup
 
-Run from the extracted project directory. The CPU workflow was tested with Python 3.11 and PyTorch 2.5.1.
+Run the commands below from the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -27,7 +27,7 @@ When `train.txt` is absent, the loader reads `train.pickle`, `valid.pickle` and 
 Use a new output path for each run. For KGE on Windows, the output directory must not already exist. Add `--max-epochs 1` to each command for a quick setup check.
 
 ```bash
-python kge/train.py --data-dir data/kg --model 3H-TH-RH --rank 32 \
+python kge/train.py --data-dir data/kg --model 3H-TH-RH \
   --recipe-catalog data/recipe_catalog.csv --output-dir runs/kge \
   --seed 2024 --device cpu
 
@@ -38,8 +38,8 @@ python recommendation/train.py --interactions data/interactions.csv \
 
 Each stage writes `metrics.json`. The first stage also writes `entity_embeddings.csv` and `recipe_embeddings.csv` with columns `entity_id,dim_0,dim_1,...`. To extract a catalog from an existing entity CSV, use `python kge/export_recipe_embeddings.py --entity-embeddings runs/kge/entity_embeddings.csv --recipe-catalog data/recipe_catalog.csv --out runs/recipes.csv`.
 
-- **Link prediction.** KGE uses float64, shared learned curvature and 200 sampled tails by default. Set `--curvature relation` for relation-specific curvature or `--neg-sample-size 0` for full softmax. Validation filters use train and validation triples. Test filters use all splits. Ties receive the last tied rank. Parameter counts cover registered trainable scalars.
-- **Models.** The default applies quaternion rotation, Möbius translation and Householder reflection in order. Quaternion ranks must be multiples of four. A zero rotation block acts as the identity. Alternatives are `3H-TH`, `TransE`, `ComplEx` and `RotatE`. The latter uses unit complex rotation with inner-product scoring and entity biases.
+- **Link prediction.** KGE uses shared learned curvature by default. Set `--curvature relation` for relation-specific curvature or `--neg-sample-size 0` for full softmax. Validation filters use train and validation triples. Test filters use all splits.
+- **Models.** The default applies quaternion rotation, Möbius translation and Householder reflection in order. Alternatives are `3H-TH`, `TransE`, `ComplEx` and `RotatE`. The latter uses unit complex rotation with inner-product scoring and entity biases.
 - **Recommendation.** The per-user split targets 60/20/20. Sampling excludes training positives. The model aggregates the full training history, including the current positive during training. Validation and test rank the catalog after masking training positives. Metrics are macro-averaged at 10.
 
 ## Optional tools
