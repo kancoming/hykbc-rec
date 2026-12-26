@@ -60,7 +60,7 @@ Each stage writes `metrics.json`. The first stage also writes `entity_embeddings
 ## Optional tools
 
 - Install `networkx>=3` for `python analysis/network_topology.py --kg-dir data_sample/kg`. Supply `entities.csv` with `Entity,ID`, `relations.csv` with `Relation,ID` and `all.txt` with integer triples. Use `Recipe::` to identify typed recipe names.
-- Install `openai>=1` and set `OPENAI_API_KEY` for `python preprocessing/ingredient_alignment.py --ingredients ingredients.csv --standard-foods foods.csv --out candidates.csv`. This optional command sends names to the embedding service. The input columns are `name` and `code,standard_name`, respectively. Review candidate matches before merging.
+- Install `openai>=1` and set `OPENAI_API_KEY` for `python preprocessing/ingredient_alignment.py --ingredients ingredients.csv --standard-foods foods.csv --out candidates.csv`. This optional command sends names to the embedding service. The input columns are `name` and `code,standard_name`, respectively. Review candidate matches before merging. The optional ingredient alignment procedure requires user-provided input files (`ingredients.csv` and `foods.csv`), which are not included in the sample dataset. This preprocessing step is not required for running the knowledge graph embedding and recommendation experiments on the provided sample dataset.
 
 ## Method credits
 
