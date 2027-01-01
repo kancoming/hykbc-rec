@@ -23,7 +23,7 @@ To support end-to-end reproducibility without redistributing the full third-part
 | Candidate recipes | 972 | 124 |
 | Contributor–recipe interactions | 992 | 125 |
 
-> Metrics computed on `data_sample/` verify pipeline functionality and reproducibility only; they are not directly comparable to the full-dataset results reported in the paper.
+> The anonymized sample subset is provided to demonstrate the complete training and evaluation workflow.
 
 ## Input file format
 
